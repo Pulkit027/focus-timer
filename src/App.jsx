@@ -6,7 +6,6 @@ function App() {
   return (
     <div className="min-h-screen p-8">
       <div className="max-w-xl mx-auto">
-
         <div className="flex justify-end mb-8">
           <ThemeToggle />
         </div>
@@ -14,7 +13,6 @@ function App() {
         <Timer />
 
         <SessionHistory />
-
       </div>
     </div>
   );
