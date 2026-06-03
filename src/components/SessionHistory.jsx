@@ -1,14 +1,30 @@
-function SessionHistory() {
+function SessionHistory({ sessions }) {
   return (
     <div className="mt-10">
       <h2 className="text-2xl font-semibold mb-4">
         Session History
       </h2>
 
-      <ul className="space-y-2">
-        <li>00:45 - Aug 1, 2026</li>
-        <li>01:20 - Aug 1, 2026</li>
-      </ul>
+      {sessions.length === 0 ? (
+        <p>No sessions yet.</p>
+      ) : (
+        <ul className="space-y-3">
+          {sessions.map((session, index) => (
+            <li
+              key={index}
+              className="border p-3 rounded"
+            >
+              <p>
+                Duration: {session.duration}
+              </p>
+
+              <p>
+                Completed: {session.completedAt}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

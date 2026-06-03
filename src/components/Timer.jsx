@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function Timer() {
+function Timer({ setSessions }) {
   const [seconds, setSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 
@@ -16,19 +16,6 @@ function Timer() {
     return () => clearInterval(interval);
   }, [isRunning]);
 
-  const startTimer = () => {
-    setIsRunning(true);
-  };
-
-  const stopTimer = () => {
-    setIsRunning(false);
-  };
-
-  const resetTimer = () => {
-    setIsRunning(false);
-    setSeconds(0);
-  };
-
   const formatTime = (secs) => {
     const minutes = Math.floor(secs / 60);
     const remainingSeconds = secs % 60;
@@ -38,30 +25,52 @@ function Timer() {
     ).padStart(2, "0")}`;
   };
 
+  const startTimer = () => {
+    setIsRunning(true);
+  };
+
+  const stopTimer = () => {
+    setIsRunning(false);
+
+    if (seconds > 0) {
+      const newSession = {
+        duration: formatTime(seconds),
+        completedAt: new Date().toLocaleString(),
+      };
+
+      setSessions((prev) => [newSession, ...prev]);
+    }
+  };
+
+  const resetTimer = () => {
+    setIsRunning(false);
+    setSeconds(0);
+  };
+
   return (
     <div className="text-center">
-      <h1 className="text-5xl font-bold mb-6">
+      <h1 className="text-5xl font-bold mb-8">
         {formatTime(seconds)}
       </h1>
 
-      <div className="flex gap-4 justify-center">
+      <div className="flex justify-center gap-4">
         <button
           onClick={startTimer}
-          className="px-4 py-2 bg-green-500 text-white rounded"
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
           Start
         </button>
 
         <button
           onClick={stopTimer}
-          className="px-4 py-2 bg-red-500 text-white rounded"
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
         >
           Stop
         </button>
 
         <button
           onClick={resetTimer}
-          className="px-4 py-2 bg-gray-500 text-white rounded"
+          className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
         >
           Reset
         </button>
